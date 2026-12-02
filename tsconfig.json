@@ -1,7 +1,7 @@
 {
 	"compilerOptions": {
 		"incremental": false,
-		"noEmit": false,
+		"noEmit": true,
 		"module": "esnext",
 		"target": "esnext",
 		"lib": [
@@ -18,7 +18,7 @@
 		"rootDir": "./src"
 	},
 	"include": [
-		"src/index.ts"
+		"src"
 	],
 	"exclude": [
 		"node_modules",

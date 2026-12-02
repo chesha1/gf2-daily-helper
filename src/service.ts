@@ -32,7 +32,6 @@ interface communityResponse {
     };
 }
 
-
 function encryptData(t: string, key: string): string {
     const iv = key;
 
@@ -54,7 +53,6 @@ function encryptData(t: string, key: string): string {
 
     return result;
 }
-
 
 async function delay(ms: number): Promise<void> {
     return new Promise(function (resolve: () => void): void {

@@ -6,7 +6,7 @@
 	"scripts": {
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev",
-		"build": "npm run clean && tsc",
+		"build": "npm run clean && tsc -p tsconfig.build.json",
 		"build:huawei-cloud": "npm run clean && esbuild src/index-huawei-cloud.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist/index.js",
 		"clean": "rm -rf dist",
 		"local": "tsx src/index-local.ts"
