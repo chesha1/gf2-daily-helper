@@ -15,23 +15,31 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
+
+      - uses: pnpm/action-setup@v6
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Check Cloudflare Worker locally
+        run: |
+          pnpm run typecheck
+          pnpm run lint
+          pnpm run test
+          pnpm run deploy --prebuilt --dry-run
 
       - name: Build for AWS
         run: |
           mv src/index-aws.ts src/index.ts
-          npm run build
+          pnpm run build:node
           cp package.json dist/
           cd dist
-          npm install --production --legacy-peer-deps
           zip -r ../deploy-aws.zip .
 
       - name: Build for Huawei Cloud
         run: |
-          npm run build:huawei-cloud
+          pnpm run build:huawei-cloud
           cd dist
           zip -r ../deploy-huawei-cloud.zip .
 

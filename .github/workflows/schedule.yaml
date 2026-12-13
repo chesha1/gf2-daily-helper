@@ -6,6 +6,7 @@ on:
     - cron: "1 16 * * *"
 jobs:
   run-scheduled-task:
+    if: vars.RUN_TASK == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -14,21 +15,18 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
 
-      - name: Read environment variable
-        run: echo "ENV_VAR_VALUE=${{ vars.RUN_TASK }}" >> $GITHUB_ENV
+      - uses: pnpm/action-setup@v6
+
+      - name: Build scheduled task
+        run: |
+          pnpm install --frozen-lockfile
+          mv src/index-github-actions.ts src/index.ts
+          pnpm run build:node
 
       - name: Run TypeScript script
-        if: env.ENV_VAR_VALUE == 'true'
-        run: |
-          npm install --legacy-peer-deps
-          mv src/index-github-actions.ts src/index.ts
-          npm run build
-          cp package.json dist/
-          cd dist
-          npm install --production --legacy-peer-deps
-          node index.js
+        run: node dist/index.js
         env:
           ACCOUNT_NAME: ${{ secrets.ACCOUNT_NAME }}
           PASSWORD: ${{ secrets.PASSWORD }}

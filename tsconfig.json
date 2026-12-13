@@ -8,17 +8,20 @@
 			"esnext"
 		],
 		"strict": true,
-		"moduleResolution": "node",
+		// Node and the Workers runtime both declare web globals.
+		"skipLibCheck": true,
+		"moduleResolution": "bundler",
 		"types": [
-			// "@cloudflare/workers-types",
 			"node"
 		],
 		"allowSyntheticDefaultImports": true,
-		"outDir": "./dist",
-		"rootDir": "./src"
+		"outDir": "./dist"
 	},
 	"include": [
-		"src"
+		"src",
+		"cloudflare.config.ts",
+		"vite.config.ts",
+		".cloudflare/types"
 	],
 	"exclude": [
 		"node_modules",

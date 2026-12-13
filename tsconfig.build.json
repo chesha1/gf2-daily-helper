@@ -1,6 +1,8 @@
 {
 	"extends": "./tsconfig.json",
 	"compilerOptions": {
+		"rootDir": "./src",
+		"skipLibCheck": false,
 		"noEmit": false
 	},
 	"include": [
